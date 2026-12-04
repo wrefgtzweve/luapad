@@ -149,7 +149,7 @@ local function setEnvFunctions( ply, env )
     end
 
     env.PrintTable = function( tbl )
-        PrintTable( tbl )
+        print( luapad.PrettyPrint( tbl ) )
         env.__send( luapad.PrettyPrint( tbl ) )
     end
 
