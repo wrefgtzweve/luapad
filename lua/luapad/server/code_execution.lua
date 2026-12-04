@@ -24,7 +24,7 @@ net.Receive( "luapad_runserver", function( _, ply )
         return
     end
 
-    local pretty = luapad.PrettyPrint( ret )
+    local pretty = ret and luapad.PrettyPrint( ret ) or ""
     local compressed = util.Compress( pretty )
     if #compressed > 60000 then -- Output too large, shorten it
         local shortened = pretty:sub( 1, 60000 )
