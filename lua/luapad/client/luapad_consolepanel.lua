@@ -70,6 +70,16 @@ function PANEL:Init()
     self.Input:SetHistoryEnabled( true )
     self.Input.History = {}
 
+    -- SetText treats a leading "#" as a localization token and strips it, so escape it
+    local setText = self.Input.SetText
+    function self.Input:SetText( text )
+        if text:sub( 1, 1 ) == "#" then
+            text = "#" .. text
+        end
+
+        setText( self, text )
+    end
+
     self.Input.OnKeyCode = function( _, key )
         -- Hack to make the text entry not lose focus when pressing enter
         if key == KEY_ENTER then
