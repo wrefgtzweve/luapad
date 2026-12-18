@@ -223,14 +223,13 @@ end
 
 function luapad.ClearAllHooks( tply )
     local padhooks = luapad.createdHooks
-    local ply = tply:SteamID()
-    if padhooks[ply] then
-        for hookname, IDs in pairs( padhooks[ply] ) do
+    if padhooks[tply] then
+        for hookname, IDs in pairs( padhooks[tply] ) do
             for ID, _ in pairs( IDs ) do
                 hook.Remove( hookname, ID )
             end
         end
-        padhooks[ply] = {}
+        padhooks[tply] = {}
     end
     recursiveCleanupTables( padhooks )
 end
