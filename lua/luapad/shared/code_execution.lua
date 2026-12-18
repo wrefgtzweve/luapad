@@ -222,16 +222,15 @@ local function createEnv( ply, func )
     setfenv( func, env )
 end
 
-function luapad.ClearAllHooks( tply )
+function luapad.ClearAllHooks( steamID )
     local padhooks = luapad.createdHooks
-    local ply = tply:SteamID()
-    if padhooks[ply] then
-        for hookname, IDs in pairs( padhooks[ply] ) do
+    if padhooks[steamID] then
+        for hookname, IDs in pairs( padhooks[steamID] ) do
             for ID, _ in pairs( IDs ) do
                 hook.Remove( hookname, ID )
             end
         end
-        padhooks[ply] = {}
+        padhooks[steamID] = {}
     end
     recursiveCleanupTables( padhooks )
 end

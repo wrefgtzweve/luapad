@@ -87,7 +87,9 @@ end )
 
 net.Receive( "luapad_clear_hooks", function( _, ply )
     if not luapad.CanUseSV( ply ) then return end
-    luapad.ClearAllHooks( ply )
+    local steamID = ply:SteamID()
+    luapad.ClearAllHooks( steamID )
     net.Start( "luapad_clear_hooks" )
+    net.WriteString( steamID )
     net.SendOmit( ply )
 end )

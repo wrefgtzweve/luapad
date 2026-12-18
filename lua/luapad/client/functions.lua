@@ -126,18 +126,19 @@ net.Receive( "luapad_prints_sv", function()
 end )
 
 net.Receive( "luapad_clear_hooks", function()
-    luapad.ClearAllHooks( LocalPlayer() )
+    local steamID = net.ReadString()
+    luapad.ClearAllHooks( steamID )
 end )
 
 concommand.Add( "luapad_clearhooks", function()
     if not luapad.CanUseCL( LocalPlayer() ) then return end
-    luapad.ClearAllHooks( LocalPlayer() )
+    luapad.ClearAllHooks( LocalPlayer():SteamID() )
 end, nil, "Clear YOUR luapad clientside hooks. (Requires Clientside Luapad access)" )
 
 concommand.Add( "luapad_clearallhooks", function()
     if not luapad.CanUseSV( LocalPlayer() ) then return end
 
-    luapad.ClearAllHooks( LocalPlayer() )
+    luapad.ClearAllHooks( LocalPlayer():SteamID() )
     net.Start( "luapad_clear_hooks" )
     net.SendToServer()
 end, nil, "Clears all (client/server/other players) created hooks. (Requires Serverside Luapad access)" )
@@ -145,4 +146,4 @@ end, nil, "Clears all (client/server/other players) created hooks. (Requires Ser
 concommand.Add( "luapad_clearpanels", function()
     if not luapad.CanUseCL( LocalPlayer() ) then return end
     luapad.ClearPanels()
-end, nil, "Clears all luapad-created derma/vgui panels on your client. (Requires Clientide Luapad Access)" )
+end, nil, "Clears all luapad-created derma/vgui panels on your client. (Requires Clientside Luapad Access)" )
