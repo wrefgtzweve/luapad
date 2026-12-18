@@ -126,8 +126,8 @@ net.Receive( "luapad_prints_sv", function()
 end )
 
 net.Receive( "luapad_clear_hooks", function()
-    local tply = net.ReadString()
-    luapad.ClearAllHooks( tply )
+    local steamID = net.ReadString()
+    luapad.ClearAllHooks( steamID )
 end )
 
 concommand.Add( "luapad_clearhooks", function()
