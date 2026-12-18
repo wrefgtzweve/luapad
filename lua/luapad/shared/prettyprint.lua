@@ -66,7 +66,7 @@ end
 
 function luapad.PrettyPrint( obj )
     if obj == nil then
-        return ""
+        return "nil"
     end
 
     if istable( obj ) then
