@@ -86,5 +86,6 @@ net.Receive( "luapad_clear_hooks", function( _, ply )
     if not luapad.CanUseSV( ply ) then return end
     luapad.ClearAllHooks( ply )
     net.Start( "luapad_clear_hooks" )
+    net.WritePlayer( ply )
     net.SendOmit( ply )
 end )

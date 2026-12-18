@@ -126,7 +126,8 @@ net.Receive( "luapad_prints_sv", function()
 end )
 
 net.Receive( "luapad_clear_hooks", function()
-    luapad.ClearAllHooks( LocalPlayer() )
+    local tply = net.ReadPlayer()
+    luapad.ClearAllHooks( tply )
 end )
 
 concommand.Add( "luapad_clearhooks", function()
@@ -145,4 +146,4 @@ end, nil, "Clears all (client/server/other players) created hooks. (Requires Ser
 concommand.Add( "luapad_clearpanels", function()
     if not luapad.CanUseCL( LocalPlayer() ) then return end
     luapad.ClearPanels()
-end, nil, "Clears all luapad-created derma/vgui panels on your client. (Requires Clientide Luapad Access)" )
+end, nil, "Clears all luapad-created derma/vgui panels on your client. (Requires Clientside Luapad Access)" )
